@@ -225,7 +225,7 @@ ul { margin: 0; padding: 0; }
 @media (min-width: 1024px) { .quote-layout { grid-template-columns: 1.4fr .8fr; align-items: start; } }
 .form-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); }
 @media (min-width: 768px) { .form-card { padding: 2.5rem; } }
-.progress { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 2rem; }
+.progress { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 2rem; }
 .progress li { font-family: var(--font-head); font-size: .8125rem; font-weight: 700; color: var(--muted); padding-top: .5rem; border-top: 4px solid var(--line); }
 .progress li.is-active, .progress li.is-done { color: var(--brand); border-top-color: var(--brand); }
 .step { display: grid; gap: 1.5rem; border: 0; padding: 0; margin: 0; }

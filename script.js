@@ -5,10 +5,22 @@
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
   if (menuBtn && nav) {
-    menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var header = document.querySelector(".site-header");
+    var setMenu = function (open) {
+      if (open) {
+        // start the panel right under the header, wherever the header sits (the demo bar can push it down)
+        nav.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
+      }
+      nav.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       document.body.style.overflow = open ? "hidden" : "";
+    };
+    menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", function (mq) {
+      if (mq.matches) { setMenu(false); nav.style.top = ""; }
     });
   }
 
@@ -53,7 +65,7 @@
       var name = qq.elements["name"].value.trim();
       var phone = qq.elements["phone"].value.trim();
       var err = document.getElementById("qq-err");
-      if (!svc || !name || !phone) { err.hidden = false; return; }
+      if (!svc || !name || phone.replace(/\D/g, "").length < 10) { err.hidden = false; return; }
       err.hidden = true;
       try { sessionStorage.setItem("bp-quick", JSON.stringify({ name: name, phone: phone })); } catch (x) {}
       window.location.href = "contact.html?service=" + encodeURIComponent(svc) + "&from=home";
@@ -68,7 +80,7 @@
   var alertBox = document.getElementById("form-alert");
   var current = 0;
 
-  function show(i) {
+  function show(i, initial) {
     steps.forEach(function (s, n) { s.hidden = n !== i; });
     marks.forEach(function (m, n) {
       m.classList.toggle("is-active", n === i);
@@ -77,7 +89,8 @@
     });
     current = i;
     var legend = steps[i].querySelector("legend");
-    if (legend) { legend.setAttribute("tabindex", "-1"); legend.focus(); }
+    // move focus only when the visitor changes steps, so the page doesn't jump past the header on load
+    if (legend && !initial) { legend.setAttribute("tabindex", "-1"); legend.focus(); }
   }
 
   function valid(i) {
@@ -86,6 +99,7 @@
       if (f.type === "radio") {
         if (!form.querySelector('input[name="' + f.name + '"]:checked')) ok = false;
       } else if (!f.value.trim()) { ok = false; }
+      else if (f.type === "tel" && f.value.replace(/\D/g, "").length < 10) { ok = false; }
     });
     alertBox.hidden = ok;
     return ok;
@@ -158,5 +172,5 @@
     });
   }
 
-  show(params.get("from") === "home" && form.querySelector('input[name="service"]:checked') ? 1 : 0);
+  show(params.get("from") === "home" && form.querySelector('input[name="service"]:checked') ? 1 : 0, true);
 })();
