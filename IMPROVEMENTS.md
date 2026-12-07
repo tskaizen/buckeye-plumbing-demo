@@ -37,13 +37,13 @@ Talking points for the walkthrough with the owner. None of this appears on the s
 ## Brand notes
 
 - Logo: their current PNG, https://www.buckeyeplmg.com/wp-content/uploads/2023/03/buckeye-plumbing-logo-web1.png
-- Colors: this run could not load the logo to sample it. Scarlet (#b3192b) and charcoal are placeholders set as tokens on :root in styles.css. **Confirm against the logo and trucks before showing the owner.**
+- Colors: taken from the logo. Blue #0070c9 (`--brand`, darker `--brand-dark` #00569c, light `--brand-soft` #e6f3fe) and orange #e88028 (`--accent`, lighter `--accent-light` #f5a35c), set as tokens on :root in styles.css. Charcoal #16191f stays as the dark section color.
 - Type: Archivo for headings, Source Sans 3 for text.
 - Motto kept: "An Honest Difference."
 
 ## Before launch checklist
 
-- [ ] Sample real brand colors from the logo and update `--brand`, `--brand-dark` and `--brand-soft`
+- [x] Brand colors set from the logo (blue and orange)
 - [ ] Wire the quote form to a real inbox or CRM and test a submission
 - [ ] Confirm the address city. Contact page says West Palm Beach 33411; Wellington The Magazine (2023) says Royal Palm Beach
 - [ ] Confirm service@callbuckeye.com still works and whether to show it (left off for now)
