@@ -1,6 +1,6 @@
 # Buckeye Plumbing spec site (preview)
 
-Private demo of a redesigned site for Buckeye Plumbing, built by tsKaizen. Not for public hosting until the owner approves.
+Spec redesign of the Buckeye Plumbing website, built by tsKaizen as a demo. This is not the official Buckeye Plumbing site; the live site is at buckeyeplmg.com.
 
 - Open `index.html` in a browser, or serve the folder: `python -m http.server 5180`
 - `buckeye-demo-preview.zip` holds the same files for sending or offline viewing.
